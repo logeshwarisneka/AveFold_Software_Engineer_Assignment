@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logeshwari M | Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #edf2fa; --surface: #fff; --text: #17243b; --muted: #52637a;
+      --accent: #4155ba; --soft: #e9edff; --border: #dbe3ef;
+      --shadow: 0 20px 55px #24365b19;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101827; --surface: #1b273a; --text: #eef3ff; --muted: #b4c2da;
+      --accent: #b3bfff; --soft: #303f68; --border: #35445c;
+      --shadow: 0 20px 55px #0004;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    main { width: min(100%, 680px); }
+    .profile {
+      overflow: hidden; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; box-shadow: var(--shadow); animation: appear .5s ease both;
+    }
+    .banner {
+      height: 118px; background: linear-gradient(115deg, #3046a1, #6559be 55%, #168a9b);
+      position: relative;
+    }
+    .banner::after {
+      content: ""; position: absolute; inset: 0; opacity: .2;
+      pointer-events: none;
+      background: repeating-linear-gradient(135deg, transparent 0 24px, #fff 25px 26px, transparent 27px 48px);
+    }
+    button {
+      font: inherit; font-weight: 600; cursor: pointer; border-radius: 12px;
+      padding: 10px 16px; transition: transform .18s ease, background .18s ease;
+    }
+    button:hover { transform: translateY(-2px); }
+    button:focus-visible { outline: 3px solid #647bfa; outline-offset: 3px; }
+    .theme {
+      position: absolute; z-index: 1; top: 16px; right: 16px;
+      border: 1px solid #ffffff80; background: #182650a8; color: white;
+      font-size: .875rem;
+    }
+    .content { position: relative; padding: 0 36px 30px; overflow-wrap: anywhere; }
+    .avatar {
+      display: grid; place-items: center; width: 88px; height: 88px;
+      margin-top: -44px; position: relative; border: 5px solid var(--surface);
+      border-radius: 24px; background: var(--soft); color: var(--accent);
+      font-size: 1.8rem; font-weight: 750;
+    }
+    h1 { margin: 14px 0 2px; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; letter-spacing: -.045em; }
+    .role { margin: 0; color: var(--accent); font-weight: 650; }
+    section { margin-top: 24px; }
+    h2 { margin: 0 0 8px; font-size: 1.1rem; }
+    .intro { margin: 0; color: var(--muted); }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .skills li { background: var(--soft); color: var(--accent); border-radius: 999px; padding: 5px 14px; font-weight: 600; }
+    footer { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 20px; }
+    .copy { background: var(--accent); color: var(--surface); border: 1px solid transparent; }
+    .status { color: var(--muted); font-size: .9rem; min-height: 1.6em; margin: 8px 0 0; }
+    @keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 480px) {
+      body { padding: 14px; }
+      .content { padding: 0 20px 20px; }
+      .banner { height: 102px; }
+      .theme { top: 12px; right: 12px; }
+      .copy { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="profile" aria-labelledby="profile-name">
+      <div class="banner">
+        <button class="theme" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+      </div>
+      <div class="content">
+        <header>
+          <div class="avatar" aria-hidden="true">LM</div>
+          <h1 id="profile-name">Logeshwari M</h1>
+          <p class="role">Software Engineer | AI &amp; Data Science Enthusiast</p>
+        </header>
+        <section aria-labelledby="about-heading">
+          <h2 id="about-heading">About me</h2>
+          <p class="intro">I am a software engineer passionate about building practical applications and exploring how AI and data science can turn information into useful insights.</p>
+        </section>
+        <section aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical skills</h2>
+          <ul class="skills"><li>Python</li><li>SQL</li><li>JavaScript</li></ul>
+        </section>
+        <footer>
+          <button class="copy" id="copy-profile" type="button">Copy profile summary</button>
+          <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+        </footer>
+      </div>
+    </article>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const copyButton = document.getElementById('copy-profile');
+    const status = document.getElementById('copy-status');
+    let statusTimer;
+
+    function setTheme(dark) {
+      root.dataset.theme = dark ? 'dark' : 'light';
+      themeToggle.setAttribute('aria-pressed', String(dark));
+    }
+    setTheme(typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    themeToggle.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark'));
+
+    function copyWithSelection(text) {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      try {
+        if (!document.execCommand('copy')) throw new Error('Copy failed');
+      } finally {
+        field.remove();
+        copyButton.focus();
+      }
+    }
+
+    copyButton.addEventListener('click', async () => {
+      window.clearTimeout(statusTimer);
+      status.textContent = '';
+      const summary = [
+        document.getElementById('profile-name').textContent,
+        document.querySelector('.role').textContent,
+        document.querySelector('.intro').textContent,
+        'Skills: ' + Array.from(document.querySelectorAll('.skills li'), item => item.textContent).join(', ')
+      ].join('\n');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(summary);
+          } catch {
+            copyWithSelection(summary);
+          }
+        } else {
+          copyWithSelection(summary);
+        }
+        statusTimer = window.setTimeout(() => { status.textContent = 'Profile summary copied to clipboard.'; }, 50);
+      } catch {
+        status.textContent = 'Could not copy the summary. Try opening this page on localhost or HTTPS.';
+      }
+    });
+  </script>
+</body>
+</html>
